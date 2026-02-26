@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Los Angeles Property Management | High-Yield Investments</title>
+    <!-- Trust Signal: Adding fonts for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#f8f9fa] antialiased text-gray-800">
+    <div id="app">
+      
+      <!-- Top Bar / Sticky Nav (Insights #7, #8, #10) -->
+      <nav class="sticky top-0 z-50 w-full bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between h-16 items-center">
+            
+            <!-- Logo area -->
+            <div class="flex-shrink-0 flex items-center">
+              <span class="font-bold text-2xl text-[#0056b3]">LA PropManage</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+              <a href="#services" class="text-gray-600 hover:text-[#0056b3] transition px-3 py-2 text-sm font-medium">Services</a>
+              <a href="#trust" class="text-gray-600 hover:text-[#0056b3] transition px-3 py-2 text-sm font-medium">Why Us</a>
+              <!-- Direct phone number visible (Insight #10) -->
+              <a href="tel:818-555-0198" class="text-gray-800 font-bold px-3 py-2 text-sm flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                (818) 555-0198
+              </a>
+              <!-- Client portal distinctly highlighted (Insight #8) -->
+              <a href="#portal" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-md font-semibold transition ring-1 ring-gray-300">Client Portal</a>
+            </div>
+
+            <!-- Mobile menu button (Insight #6) -->
+            <div class="-mr-2 flex items-center md:hidden">
+              <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#0056b3]" aria-expanded="false" aria-label="Toggle Navigation">
+                <span class="sr-only">Open main menu</span>
+                <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+            
+          </div>
+        </div>
+      </nav>
+
+      <!-- Centralized Hero Section (Insight #1) -->
+      <section class="relative bg-white pt-20 pb-32 overflow-hidden">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl tracking-tight font-extrabold text-gray-900 mb-6 max-w-3xl leading-tight">
+            Maximize your LA property <span class="text-[#0056b3]">ROI</span> without the headache.
+          </h1>
+          <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto mb-10">
+            Expert leasing, aggressive marketing, and zero-hassle maintenance for Los Angeles property investors.
+          </p>
+          
+          <!-- Clear primary Call-To-Action above the fold (Insight #2) & High contrast (Insight #5) -->
+          <div class="flex sm:justify-center gap-4 flex-col sm:flex-row w-full sm:w-auto">
+            <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-md text-white bg-[#0056b3] hover:bg-[#004494] focus:outline-none focus:ring-4 focus:ring-blue-300 transition-colors shadow-lg shadow-blue-500/30">
+              Get a Free Rental Analysis
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center px-8 py-4 border-2 border-gray-300 text-lg font-bold rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-200 transition-colors">
+              View Pricing
+            </a>
+          </div>
+        </div>
+        
+        <!-- Subtle decorative background element -->
+        <div class="absolute inset-y-0 right-0 w-1/2 bg-gray-50 rounded-l-full transform translate-x-1/3 -z-10 blur-3xl opacity-50 pointer-events-none"></div>
+      </section>
+
+      <!-- Trust Signals Explicitly Displayed (Insight #3) -->
+      <section id="trust" class="bg-gray-50 py-12 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-center text-sm font-semibold uppercase text-gray-500 tracking-wide mb-8">Trusted by over 500+ investors across the San Fernando Valley</p>
+          <div class="grid grid-cols-2 gap-8 md:grid-cols-4 items-center justify-items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
+            <!-- Simulated Badges / Awards -->
+            <div class="flex items-center gap-2 font-bold text-xl"><svg class="w-8 h-8 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg> 5-Star Rated</div>
+            <div class="font-bold text-xl tracking-tighter">BBB Accredited</div>
+            <div class="font-bold text-xl tracking-tighter text-blue-800">NARPM Pro</div>
+            <div class="font-extrabold text-2xl italic">EQUAL HOUSING</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services clearly outlined with iconography (Insight #4) -->
+      <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Full-Service Management</h2>
+            <p class="mt-4 text-xl text-gray-500 max-w-3xl mx-auto">From placing high-quality tenants to fielding 2am emergency calls, we handle it completely.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Service 1 -->
+            <div class="p-8 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-blue-100 transition-all bg-gray-50 items-start flex flex-col">
+              <div class="p-3 bg-blue-100 text-[#0056b3] rounded-lg mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Aggressive Marketing</h3>
+              <p class="text-gray-600">We syndicate your vacancy to 40+ top rental sites, leveraging professional photography and 3D tours to secure the best tenants fast.</p>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="p-8 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-blue-100 transition-all bg-gray-50 items-start flex flex-col">
+              <div class="p-3 bg-blue-100 text-[#0056b3] rounded-lg mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Strict Tenant Screening</h3>
+              <p class="text-gray-600">Deep background checks, credit reports, income verification, and past eviction searches ensure you only rent to reliable individuals.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="p-8 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-blue-100 transition-all bg-gray-50 items-start flex flex-col">
+              <div class="p-3 bg-blue-100 text-[#0056b3] rounded-lg mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Maintenance</h3>
+              <p class="text-gray-600">In-house, trusted vendor networks mean repairs are handled efficiently, affordably, and before they turn into major disasters.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
