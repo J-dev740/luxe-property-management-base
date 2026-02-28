@@ -1,134 +1,536 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Los Angeles Property Management | High-Yield Investments</title>
-    <!-- Trust Signal: Adding fonts for UI -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#f8f9fa] antialiased text-gray-800">
-    <div id="app">
-      
-      <!-- Top Bar / Sticky Nav (Insights #7, #8, #10) -->
-      <nav class="sticky top-0 z-50 w-full bg-white shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex justify-between h-16 items-center">
-            
-            <!-- Logo area -->
-            <div class="flex-shrink-0 flex items-center">
-              <span class="font-bold text-2xl text-[#0056b3]">LA PropManage</span>
-            </div>
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex space-x-8 items-center">
-              <a href="#services" class="text-gray-600 hover:text-[#0056b3] transition px-3 py-2 text-sm font-medium">Services</a>
-              <a href="#trust" class="text-gray-600 hover:text-[#0056b3] transition px-3 py-2 text-sm font-medium">Why Us</a>
-              <!-- Direct phone number visible (Insight #10) -->
-              <a href="tel:818-555-0198" class="text-gray-800 font-bold px-3 py-2 text-sm flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                (818) 555-0198
-              </a>
-              <!-- Client portal distinctly highlighted (Insight #8) -->
-              <a href="#portal" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-md font-semibold transition ring-1 ring-gray-300">Client Portal</a>
-            </div>
+<html lang="en" class="scroll-smooth">
 
-            <!-- Mobile menu button (Insight #6) -->
-            <div class="-mr-2 flex items-center md:hidden">
-              <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#0056b3]" aria-expanded="false" aria-label="Toggle Navigation">
-                <span class="sr-only">Open main menu</span>
-                <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-            </div>
-            
-          </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Property Management | Elevated Real Estate Returns</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN for rapid prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config injected via Script for UI-UX Pro Max precision -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Force dark mode aesthetic
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#CA8A04', // Yellow/Gold 600
+              light: '#EAB308',   // Yellow/Gold 500
+              dark: '#A16207',    // Yellow/Gold 700
+            },
+            cta: {
+              DEFAULT: '#EAB308', // Brighter Gold
+              hover: '#D97706',
+            },
+            surface: {
+              main: '#0C0A09',    // Stone 950 / Deep black
+              panel: '#1C1917',   // Stone 900
+              glass: 'rgba(255, 255, 255, 0.03)',
+            },
+            text: {
+              body: '#FAFAF9',    // Stone 50 / Off-white
+              muted: '#A8A29E',   // Stone 400
+              inverse: '#0C0A09', // For text on gold
+            },
+            border: {
+              subtle: 'rgba(255, 255, 255, 0.08)'
+            }
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-gold': '0 0 40px -10px rgba(202, 138, 4, 0.25)',
+            'hover-gold': '0 10px 40px -10px rgba(202, 138, 4, 0.4)',
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.5)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Utilities */
+    body {
+      background-color: #0C0A09;
+      /* Fallback for safe rendering */
+    }
+
+    .glass-panel {
+      background: rgba(28, 25, 23, 0.6);
+      /* Stone 900 with alpha */
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      /* Faded border */
+    }
+
+    .glass-subtle {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .bento-card {
+      transition: all 0.4s cubic-bezier(0, 0, 0.2, 1);
+      /* ease-out for entering */
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      /* Ultra faded default borders */
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+      border-color: rgba(202, 138, 4, 0.3);
+      /* Subtle gold border on hover */
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Smooth subtle image zoom on hover for premium feel */
+    .img-zoom-container {
+      overflow: hidden;
+    }
+
+    .img-zoom {
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .img-zoom-container:hover .img-zoom {
+      transform: scale(1.04);
+    }
+
+    /* Text Gradient utility */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FDE047 0%, #CA8A04 50%, #854D0E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Accessibility: Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      ::before,
+      ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="font-body text-text-body bg-surface-main antialiased selection:bg-primary-light selection:text-surface-main">
+
+  <!-- Nav: Role based - Dark glass -->
+  <nav
+    class="fixed w-full z-50 top-0 transition-all duration-300 bg-surface-main/80 backdrop-blur-md border-b border-border-subtle shadow-lg tracking-wide">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-24"> <!-- Slightly taller for luxury breathing room -->
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center cursor-pointer">
+          <svg class="h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L2 12h3v8h14v-8h3L12 2zm0 2.83l5 5V18H7v-8.17l5-5zM11 10h2v5h-2v-5z"></path>
+          </svg>
+          <span class="ml-3 font-heading font-semibold text-2xl tracking-[0.2em] text-white">LUXE</span>
         </div>
-      </nav>
 
-      <!-- Centralized Hero Section (Insight #1) -->
-      <section class="relative bg-white pt-20 pb-32 overflow-hidden">
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-          <h1 class="text-4xl md:text-5xl lg:text-6xl tracking-tight font-extrabold text-gray-900 mb-6 max-w-3xl leading-tight">
-            Maximize your LA property <span class="text-[#0056b3]">ROI</span> without the headache.
-          </h1>
-          <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto mb-10">
-            Expert leasing, aggressive marketing, and zero-hassle maintenance for Los Angeles property investors.
-          </p>
-          
-          <!-- Clear primary Call-To-Action above the fold (Insight #2) & High contrast (Insight #5) -->
-          <div class="flex sm:justify-center gap-4 flex-col sm:flex-row w-full sm:w-auto">
-            <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-md text-white bg-[#0056b3] hover:bg-[#004494] focus:outline-none focus:ring-4 focus:ring-blue-300 transition-colors shadow-lg shadow-blue-500/30">
-              Get a Free Rental Analysis
-            </a>
-            <a href="#services" class="inline-flex items-center justify-center px-8 py-4 border-2 border-gray-300 text-lg font-bold rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-200 transition-colors">
-              View Pricing
-            </a>
-          </div>
+        <!-- Center Links -->
+        <div class="hidden md:flex space-x-10 text-sm tracking-wider uppercase">
+          <a href="#services" class="text-text-muted hover:text-primary transition-colors font-medium">Services</a>
+          <a href="#pricing" class="text-text-muted hover:text-primary transition-colors font-medium">Pricing</a>
+          <a href="#locations" class="text-text-muted hover:text-primary transition-colors font-medium">Locales</a>
+          <a href="#insights" class="text-text-muted hover:text-primary transition-colors font-medium">Journal</a>
         </div>
-        
-        <!-- Subtle decorative background element -->
-        <div class="absolute inset-y-0 right-0 w-1/2 bg-gray-50 rounded-l-full transform translate-x-1/3 -z-10 blur-3xl opacity-50 pointer-events-none"></div>
-      </section>
 
-      <!-- Trust Signals Explicitly Displayed (Insight #3) -->
-      <section id="trust" class="bg-gray-50 py-12 border-y border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p class="text-center text-sm font-semibold uppercase text-gray-500 tracking-wide mb-8">Trusted by over 500+ investors across the San Fernando Valley</p>
-          <div class="grid grid-cols-2 gap-8 md:grid-cols-4 items-center justify-items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
-            <!-- Simulated Badges / Awards -->
-            <div class="flex items-center gap-2 font-bold text-xl"><svg class="w-8 h-8 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg> 5-Star Rated</div>
-            <div class="font-bold text-xl tracking-tighter">BBB Accredited</div>
-            <div class="font-bold text-xl tracking-tighter text-blue-800">NARPM Pro</div>
-            <div class="font-extrabold text-2xl italic">EQUAL HOUSING</div>
-          </div>
+        <!-- Role Based CTAs -->
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#"
+            class="text-xs uppercase tracking-widest font-semibold text-text-muted hover:text-white transition-colors">Client
+            Portal</a>
+          <a href="#quote"
+            class="bg-primary hover:bg-primary-light text-text-inverse px-7 py-3 rounded-none font-semibold transition-all ease-out duration-300 text-sm tracking-wider uppercase shadow-glow-gold hover:shadow-hover-gold">
+            Free Analysis
+          </a>
         </div>
-      </section>
-
-      <!-- Services clearly outlined with iconography (Insight #4) -->
-      <section id="services" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center mb-16">
-            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Full-Service Management</h2>
-            <p class="mt-4 text-xl text-gray-500 max-w-3xl mx-auto">From placing high-quality tenants to fielding 2am emergency calls, we handle it completely.</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-            <!-- Service 1 -->
-            <div class="p-8 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-blue-100 transition-all bg-gray-50 items-start flex flex-col">
-              <div class="p-3 bg-blue-100 text-[#0056b3] rounded-lg mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900 mb-3">Aggressive Marketing</h3>
-              <p class="text-gray-600">We syndicate your vacancy to 40+ top rental sites, leveraging professional photography and 3D tours to secure the best tenants fast.</p>
-            </div>
-            
-            <!-- Service 2 -->
-            <div class="p-8 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-blue-100 transition-all bg-gray-50 items-start flex flex-col">
-              <div class="p-3 bg-blue-100 text-[#0056b3] rounded-lg mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900 mb-3">Strict Tenant Screening</h3>
-              <p class="text-gray-600">Deep background checks, credit reports, income verification, and past eviction searches ensure you only rent to reliable individuals.</p>
-            </div>
-
-            <!-- Service 3 -->
-            <div class="p-8 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-blue-100 transition-all bg-gray-50 items-start flex flex-col">
-              <div class="p-3 bg-blue-100 text-[#0056b3] rounded-lg mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Maintenance</h3>
-              <p class="text-gray-600">In-house, trusted vendor networks mean repairs are handled efficiently, affordably, and before they turn into major disasters.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
+      </div>
     </div>
-    <script type="module" src="/main.js"></script>
-  </body>
+  </nav>
+
+  <!-- HERO SECTION: Dark, dramatic, high contrast -->
+  <section
+    class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center bg-surface-main">
+    <!-- Background Image - Darkened significantly -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1628624747186-a941c476b7bd?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3"
+        alt="Luxury Los Angeles Home Exterior" class="w-full h-full object-cover opacity-40 mix-blend-luminosity">
+      <!-- Desaturated and darkened -->
+
+      <!-- Vignette and dark base gradient -->
+      <div class="absolute inset-0 bg-gradient-to-t from-surface-main via-surface-main/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-surface-main via-surface-main/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-10">
+      <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+
+        <!-- Value Prop / Headline -->
+        <div class="lg:col-span-7 text-left text-white mb-16 lg:mb-0">
+          <div class="inline-flex items-center px-4 py-2 rounded-full border border-border-subtle glass-subtle mb-8">
+            <span class="flex h-2 w-2 rounded-full bg-primary mr-3 shadow-[0_0_8px_rgba(202,138,4,0.8)]"></span>
+            <span class="text-xs font-semibold tracking-[0.15em] uppercase text-text-muted">Exclusive L.A. Portfolio
+              Management</span>
+          </div>
+
+          <h1 class="font-heading text-5xl sm:text-7xl lg:text-[5.5rem] font-medium leading-[1.1] mb-8">
+            Elevate Returns. <br> <span class="text-gold-gradient italic pr-2">Effortlessly.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-text-muted font-light max-w-xl mb-12 leading-relaxed tracking-wide">
+            Curating and managing high-yield luxury real estate portfolios from the Valley to the Westside.
+            Uncompromising service, absolute transparency.
+          </p>
+
+          <!-- Trust Signals - Refined for dark mode -->
+          <div class="flex flex-wrap items-center gap-6 mb-10 pt-4 border-t border-border-subtle max-w-xl">
+            <div class="flex -space-x-4">
+              <img class="w-12 h-12 rounded-full border-2 border-surface-main object-cover"
+                alt="Satisfied client avatar 1"
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80">
+              <img class="w-12 h-12 rounded-full border-2 border-surface-main object-cover filter grayscale"
+                alt="Satisfied client avatar 2"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80">
+              <div
+                class="w-12 h-12 rounded-full border-2 border-surface-main bg-surface-panel flex items-center justify-center text-xs font-medium text-text-muted tracking-wider">
+                +600</div>
+            </div>
+            <div>
+              <div class="flex text-primary mb-1 space-x-1">
+                <svg class="w-4 h-4 drop-shadow-[0_0_4px_rgba(202,138,4,0.4)]" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                  </path>
+                </svg>
+                <svg class="w-4 h-4 drop-shadow-[0_0_4px_rgba(202,138,4,0.4)]" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                  </path>
+                </svg>
+                <svg class="w-4 h-4 drop-shadow-[0_0_4px_rgba(202,138,4,0.4)]" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                  </path>
+                </svg>
+                <svg class="w-4 h-4 drop-shadow-[0_0_4px_rgba(202,138,4,0.4)]" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                  </path>
+                </svg>
+                <svg class="w-4 h-4 drop-shadow-[0_0_4px_rgba(202,138,4,0.4)]" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                  </path>
+                </svg>
+              </div>
+              <div class="text-xs text-text-muted tracking-wide">
+                <span class="text-white font-semibold">4.9/5.0</span> Client Satisfaction
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glassmorphism Hero Form - Dark mode implementation -->
+        <div id="quote" class="lg:col-span-5 relative mt-8 lg:mt-0">
+          <!-- Ambient gold glow behind form -->
+          <div class="absolute -inset-4 bg-primary/20 blur-[100px] rounded-full z-0 pointer-events-none"></div>
+
+          <div class="glass-panel p-8 sm:p-10 shadow-glass relative z-10 w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
+            <h3 class="font-heading text-2xl text-white mb-2">Request Portfolio Review</h3>
+            <p class="text-text-muted text-sm mb-8 tracking-wide">Confidential analysis of your current holdings.</p>
+
+            <form class="space-y-6">
+              <div>
+                <label for="address-input" class="block text-xs uppercase tracking-widest text-text-muted mb-2">Property
+                  Address</label>
+                <input type="text" id="address-input"
+                  class="w-full bg-surface-main/50 border-b border-white/10 px-0 py-3 text-white focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-main transition-colors placeholder-text-muted/60"
+                  placeholder="123 Luxury Lane, 90210">
+              </div>
+
+              <div>
+                <label for="name-input" class="block text-xs uppercase tracking-widest text-text-muted mb-2">Full
+                  Name</label>
+                <input type="text" id="name-input" autocomplete="name"
+                  class="w-full bg-surface-main/50 border-b border-white/10 px-0 py-3 text-white focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-main transition-colors placeholder-text-muted/60"
+                  placeholder="John Doe">
+              </div>
+
+              <div>
+                <label for="email-input" class="block text-xs uppercase tracking-widest text-text-muted mb-2">E-Mail
+                  Address</label>
+                <input type="email" id="email-input" autocomplete="email" inputmode="email"
+                  class="w-full bg-surface-main/50 border-b border-white/10 px-0 py-3 text-white focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-main transition-colors placeholder-text-muted/60"
+                  placeholder="j.doe@example.com">
+              </div>
+
+              <div class="pt-6">
+                <button type="submit" aria-label="Submit Inquiry"
+                  class="w-full bg-primary hover:bg-primary-light text-text-inverse py-4 font-semibold text-sm tracking-widest uppercase transition-all ease-out cursor-pointer shadow-glow-gold hover:shadow-hover-gold focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-main flex justify-center items-center group">
+                  Submit Inquiry
+                  <svg aria-hidden="true"
+                    class="w-4 h-4 ml-3 transform group-hover:translate-x-1 border border-text-inverse/30 rounded-full p-0.5 transition-transform"
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR GUARANTEES: Bento Grid Section (Dark Mode Faded Borders) -->
+  <section id="services" class="py-32 bg-surface-main relative border-t border-border-subtle">
+    <!-- Subtle background texture/glow -->
+    <div class="absolute left-0 top-1/4 w-96 h-96 bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl mb-20 border-l border-primary pl-8">
+        <h2 class="font-heading text-4xl lg:text-5xl text-white mb-6">Uncompromising <span
+            class="text-text-muted italic">Standards</span>.</h2>
+        <p class="text-xl text-text-muted font-light leading-relaxed">Our agreements are structured to eliminate
+          friction and align completely with your financial objectives.</p>
+      </div>
+
+      <!-- Bento Grid - Dark mode -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
+
+        <!-- Bento Item 1: Large Feature -->
+        <div
+          class="bento-card bg-surface-panel/30 md:col-span-2 relative overflow-hidden flex flex-col justify-end group cursor-pointer p-10">
+          <div class="absolute inset-0 bg-gradient-to-tr from-surface-main/80 via-transparent to-transparent z-0"></div>
+          <div
+            class="absolute right-0 top-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+          </div>
+
+          <div
+            class="absolute top-10 right-10 text-primary opacity-20 group-hover:opacity-40 transition-opacity duration-500 z-0"
+            aria-hidden="true">
+            <svg class="w-24 h-24 stroke-[0.5] filter drop-shadow-[0_0_8px_rgba(202,138,4,0.3)]" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square"
+                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 w-full md:w-3/4 space-y-5">
+            <div
+              class="w-12 h-12 rounded border border-white/10 bg-surface-main flex items-center justify-center text-primary shadow-glow-gold">
+              <span class="text-xs font-heading font-bold">01</span>
+            </div>
+            <h3 class="text-3xl font-heading text-white tracking-wide">Absolute Freedom</h3>
+            <p class="text-text-muted font-light leading-relaxed">No lock-in contracts or early termination penalties.
+              Experience the service; stay because of the results.</p>
+          </div>
+        </div>
+
+        <!-- Bento Item 2 -->
+        <div
+          class="bento-card bg-surface-panel/30 relative overflow-hidden flex flex-col justify-between cursor-pointer p-8">
+          <div class="w-10 h-10 border border-border-subtle rounded flex items-center justify-center text-text-muted">
+            <span class="text-xs font-heading">02</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-xl font-heading text-white">Guaranteed Tenancy</h3>
+            <p class="text-text-muted text-sm font-light leading-relaxed">Comprehensive screening allows us to guarantee
+              any placed tenant for 12 months, free of replacement costs.</p>
+          </div>
+        </div>
+
+        <!-- Bento Item 3 -->
+        <div
+          class="bento-card bg-surface-panel/30 relative overflow-hidden flex flex-col justify-between cursor-pointer p-8">
+          <div class="w-10 h-10 border border-border-subtle rounded flex items-center justify-center text-text-muted">
+            <span class="text-xs font-heading">03</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-xl font-heading text-white">Rapid Response</h3>
+            <p class="text-text-muted text-sm font-light leading-relaxed">Guaranteed 24-hour response to all ownership
+              inquiries, or the month's management fee is waived.</p>
+          </div>
+        </div>
+
+        <!-- Bento Item 4: Large Image Based - Dark overlay -->
+        <div
+          class="bento-card md:col-span-2 relative overflow-hidden flex flex-col justify-end group cursor-pointer img-zoom-container bg-surface-main p-0 border-0">
+          <img
+            src="https://images.unsplash.com/photo-1512914890251-25972056fcce?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3"
+            alt="High-definition 360 degree virtual tour of a luxury interior"
+            class="absolute inset-0 w-full h-full object-cover img-zoom opacity-50 mix-blend-luminosity">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-main via-surface-main/60 to-transparent"></div>
+
+          <div class="relative z-10 p-10 w-full md:w-3/4 text-white space-y-4">
+            <div
+              class="w-12 h-12 rounded border border-white/20 bg-white/5 backdrop-blur flex items-center justify-center"
+              aria-hidden="true">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5"
+                  d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
+                </path>
+              </svg>
+            </div>
+            <h3 class="text-3xl font-heading text-white tracking-wide">360° Quality Control</h3>
+            <p class="text-gray-300 font-light max-w-lg">Military-grade digital inspections with high-fidelity media
+              capture before and after every move-in.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENT PRICING SECTION - Dark Minimalist Table -->
+  <section id="pricing" class="py-32 bg-surface-main border-t border-border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 tracking-wide">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+        <div class="max-w-2xl border-l border-primary pl-8">
+          <h2 class="font-heading text-4xl text-white mb-4">Complete Transparency.</h2>
+          <p class="text-lg text-text-muted font-light">A flat, predictable fee structure designed to scale with your
+            portfolio.</p>
+        </div>
+        <a href="#quote"
+          class="mt-10 md:mt-0 text-text-muted hover:text-primary text-sm uppercase tracking-widest inline-flex items-center group cursor-pointer transition-colors ease-out border-b border-transparent hover:border-primary pb-1">
+          Bespoke Quote
+          <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="border border-white/10 bg-surface-panel/20 backdrop-blur-sm shadow-2xl overflow-hidden relative">
+        <!-- Ambient corner glow -->
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 blur-[60px] pointer-events-none rounded-full">
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 border-b border-white/10 bg-white/5">
+          <div
+            class="p-6 lg:p-8 text-xs uppercase tracking-widest font-semibold border-b lg:border-b-0 lg:border-r border-white/5 flex items-center text-text-muted">
+            Structure</div>
+          <div
+            class="p-6 lg:p-8 font-heading text-xl text-center border-b lg:border-b-0 lg:border-r border-white/5 text-white">
+            Single Family</div>
+          <div
+            class="p-6 lg:p-8 font-heading text-xl text-center border-b lg:border-b-0 lg:border-r border-white/5 text-white">
+            Estate & Multi-Unit</div>
+          <div class="p-6 lg:p-8 font-heading text-xl text-center text-white">Commercial</div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-4 border-b border-white/5 hover:bg-white/5 transition-colors duration-500 ease-out">
+          <div class="p-6 lg:p-8 font-light lg:border-r border-white/5 flex items-center text-gray-300">Management
+            Retainer</div>
+          <div
+            class="p-6 lg:p-8 text-center text-xl lg:border-r border-white/5 flex items-center justify-center text-primary font-heading">
+            5%<span class="text-xs text-text-muted font-sans font-light tracking-wide uppercase ml-2 pt-1">Gross
+              Yield</span></div>
+          <div
+            class="p-6 lg:p-8 text-center text-xl lg:border-r border-white/5 flex items-center justify-center text-primary font-heading">
+            4.5%<span class="text-xs text-text-muted font-sans font-light tracking-wide uppercase ml-2 pt-1">Gross
+              Yield</span></div>
+          <div class="p-6 lg:p-8 text-center text-xl flex items-center justify-center text-primary font-heading">Custom
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-4 border-b border-white/5 hover:bg-white/5 transition-colors duration-500 ease-out">
+          <div class="p-6 lg:p-8 font-light lg:border-r border-white/5 flex flex-col justify-center text-gray-300">
+            Tenant Placement
+            <span class="block text-xs text-text-muted mt-2 opacity-60">Marketing, rigorous screening, legal
+              leasing</span>
+          </div>
+          <div
+            class="p-6 lg:p-8 text-center text-white lg:border-r border-white/5 flex items-center justify-center font-light">
+            60% <span class="text-xs text-text-muted ml-2">Initial Month</span></div>
+          <div
+            class="p-6 lg:p-8 text-center text-white lg:border-r border-white/5 flex items-center justify-center font-light">
+            50% <span class="text-xs text-text-muted ml-2">Initial Month</span></div>
+          <div class="p-6 lg:p-8 text-center text-white flex items-center justify-center font-light">Bespoke</div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-4 border-b border-white/5 hover:bg-white/5 transition-colors duration-500 ease-out">
+          <div class="p-6 lg:p-8 font-light lg:border-r border-white/5 flex items-center text-gray-300">Markup on
+            Maintenance</div>
+          <div
+            class="p-6 lg:p-8 text-center text-green-400 font-medium lg:border-r border-white/5 flex items-center justify-center">
+            0%</div>
+          <div
+            class="p-6 lg:p-8 text-center text-green-400 font-medium lg:border-r border-white/5 flex items-center justify-center">
+            0%</div>
+          <div class="p-6 lg:p-8 text-center text-green-400 font-medium flex items-center justify-center">0%</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 hover:bg-white/5 transition-colors duration-500 ease-out">
+          <div class="p-6 lg:p-8 font-light lg:border-r border-white/5 flex items-center text-gray-300">Retention During
+            Vacancy</div>
+          <div
+            class="p-6 lg:p-8 text-center text-green-400 font-medium lg:border-r border-white/5 flex items-center justify-center">
+            $0</div>
+          <div
+            class="p-6 lg:p-8 text-center text-green-400 font-medium lg:border-r border-white/5 flex items-center justify-center">
+            $0</div>
+          <div class="p-6 lg:p-8 text-center text-green-400 font-medium flex items-center justify-center">$0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA - Dark and Moody -->
+  <section class="py-32 bg-surface-main border-t border-white/5 text-white relative overflow-hidden">
+    <!-- Abstract dark glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full filter blur-[120px] pointer-events-none">
+    </div>
+
+    <div
+      class="max-w-4xl mx-auto px-4 text-center relative z-10 border-t border-b border-white/5 py-24 backdrop-blur-sm">
+      <h2 class="font-heading text-4xl sm:text-6xl text-white mb-8 tracking-wide">Elevate Your Standard.</h2>
+      <p class="text-lg text-text-muted mb-12 max-w-xl mx-auto font-light leading-relaxed">Join the discerning Los
+        Angeles property owners who trust Luxe to curate and grow their most valuable assets.</p>
+
+      <a href="#quote"
+        class="inline-block bg-primary hover:bg-primary-light text-text-inverse px-10 py-5 font-semibold text-sm tracking-widest uppercase transition-all ease-out duration-300 shadow-glow-gold hover:shadow-hover-gold transform hover:-translate-y-1 cursor-pointer">
+        Initiate Partnership
+      </a>
+
+      <div
+        class="mt-12 text-text-muted text-xs uppercase tracking-widest flex justify-center items-center space-x-8 opacity-60">
+        <span class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-primary mr-2"></span> Discrete
+          Analysis</span>
+        <span class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-primary mr-2"></span> No
+          Commitment</span>
+      </div>
+    </div>
+  </section>
+
+</body>
+
 </html>
